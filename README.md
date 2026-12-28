@@ -76,5 +76,87 @@ SMS to 0241234567 scheduled for 2027-01-11 08:00
 SMS to 0209876543 scheduled for 2027-01-11 08:00
 Email to ama@uni.edu.gh scheduled for 2027-01-11 08:00
 
-Output of question 4 
+Answers to the README part of each question 
+Question 1
+//Why there is no setBalance() and getPin() - This is because  this are fields that should not be handle by the client or else he or she may be able to place any amount in their account.
+//Why the balance field in public - this because we want changes to be made by authorized persons through a valid way such as the getBalance function.
+
+Question 2 
+Class Hierarchy
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+
+    Trying to overide getRegistrationNumber() in Taxi
+    Exception in thread "main" java.lang.IncompatibleClassChangeError: class Taxi overrides final method Vehicle.getRegistrationNumber()Ljava/lang/String;
+        
+    Explanation
+getRegistrationNumber() is declared final in Vehicle. A subclass inherits a final method and can call it, but cannot replace it, so the compiler rejects the override.
+
+ Question 3 
+Staff Payroll
+
+
+
+ Compile-time polymorphism (overloading)
+
+Payroll has two methods named calculateBonus:
+
+- `calculateBonus(Employee e)`
+- `calculateBonus(Employee e, double percent)`
+
+The compiler chooses between them from the arguments in the call, before the
+program runs.
+
+ Run-time polymorphism (overriding)
+
+- `calculatePay()` is overridden in `HourlyEmployee` and `CommissionEmployee`.
+- `getRole()` is overridden in `HourlyEmployee`, `CommissionEmployee` and `Intern`.
+- `toString()` in `Employee` overrides `Object.toString()`.
+
+These take effect in `e.calculatePay()` inside `totalPayroll` and
+`calculateBonus`, in `System.out.println(e)`, and in the `getRole()` and
+`calculatePay()` calls inside `toString()`.
+
+Why each role is correct in an Employee[] array
+
+The array type is the type of the references. Each element still refers to an
+object of its own class. The compiler only checks that `Employee` has the
+method being called. When the program runs, Java uses the object's actual classx
+to choose which version to execute (dynamic dispatch). This also happens for the
+calls inside `Employee.toString()`, because they are made on `this`, which is
+the subclass object. So an intern prints "Intern", even though `toString()` is
+written in `Employee`.
+
+
+Question 4 
+Student Notification Service
+
+ Run
+
+```
+javac *.java
+java NotificationTest
+```
+
+ Trying `new Notification(...)`
+
+I added this line to `main`:
+
+```java
+Notification n = new Notification("0241234567", "Hi");
+```
+//The error message
+Cannot instantiate the type Notification
+
+`Notification` doesn't say how `getChannel()`, `isValidRecipient()` or `getCost()` work, so `send()` would have nothing to run. Only subclasses that implement all three can be created. I removed the line so the program compiles.
+
+
+
+Every channel is a notification, so they all share `recipient`, `message`, a constructor and the `final` method `send()`. An interface can't have instance fields, constructors or `final` methods, so `Notification` is an abstract class.
+
+Scheduling is an extra ability that only SMS and email have, and it needs no shared code. That makes `Schedulable` a good fit for an interface, since a class can extend only one class but implement many interfaces. Putting `schedule()` in `Notification` would force push notifications to support something they can't do.
+ 
 
