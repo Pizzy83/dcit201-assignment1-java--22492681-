@@ -1,0 +1,2 @@
+//Why there is no setBalance() and getPin() - This is because  this are fields that should not be handle by the client or else he or she may be able to place any amount in their account.
+//Why the balance field in public - this because we want changes to be made by authorized persons through a valid way such as the getBalance function.
